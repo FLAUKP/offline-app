@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Offline Notes</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2c3e50" />
+</head>
+<body>
+  <div class="container">
+    <h1>Offline Notes</h1>
+
+    <div id="main-view">
+      <form id="note-form">
+        <input type="text" id="note-input" placeholder="Write a note..." required />
+        <button type="submit">Add</button>
+      </form>
+
+      <h3>Today's Notes</h3>
+      <ul id="notes-list"></ul>
+
+      <div style="margin-top:15px;">
+        <button id="history-btn">View History</button>
+        <button id="export-btn">Export JSON</button>
+        <button id="import-btn">Import JSON</button>
+        <input type="file" id="import-file" accept=".json" style="display:none;" />
+      </div>
+    </div>
+
+    <div id="history-view" style="display:none;">
+      <h3>All Historical Notes</h3>
+      <ul id="history-list"></ul>
+      <button id="back-btn">Back</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
