@@ -6,10 +6,11 @@ body {
   margin-top: 50px;
 }
 
+
 .container {
   background: white;
   padding: 20px;
-  width: 400px;
+  width: 800px; /* was 400 — now 800 */
   border-radius: 8px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
@@ -28,6 +29,7 @@ input {
   padding: 8px;
 }
 
+
 button {
   padding: 8px 12px;
   cursor: pointer;
@@ -44,4 +46,32 @@ li {
   background: #eef2f5;
   padding: 6px 8px;
   border-radius: 4px;
+}
+
+/* Fade-out animation */
+.fade-out {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Toast styling */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #333;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+#empty-trash-btn {
+  margin-top: 20px;
 }

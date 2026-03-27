@@ -9,18 +9,33 @@ export async function getAllNotes() {
   });
 }
 
-export async function addNote(text) {
+// export async function addNote(text) {
+// export async function addNote(text, createdAt = new Date().toISOString()) {
+//   const store = await getStore("readwrite");
+//   return new Promise((resolve, reject) => {
+//     const request = store.add({
+//       text,
+//       createdAt: new Date().toISOString() 
+//     });
+
+//     request.onsuccess = () => resolve();
+//     request.onerror = () => reject(request.error);
+//   });
+// }
+
+export async function addNote(text, createdAt = new Date().toISOString()) {
   const store = await getStore("readwrite");
   return new Promise((resolve, reject) => {
     const request = store.add({
       text,
-      createdAt: new Date().toISOString()
+      createdAt   // ✅ Use the passed-in value
     });
 
     request.onsuccess = () => resolve();
     request.onerror = () => reject(request.error);
   });
 }
+
 
 export async function deleteNote(id) {
   const store = await getStore("readwrite");
